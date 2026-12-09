@@ -66,7 +66,7 @@ In tsconfig, saving and deploying configuration are separate actions — use **D
 
 ## Build
 
-Images are two-stage: a published [tsOS-base](https://github.com/trackIT-Systems/tsOS-base/releases) zip (currently 2027.0.10), then this repo's Pifile via [pimod](https://github.com/Nature40/pimod) `v0.9.3` ([docker-compose.yml](docker-compose.yml)):
+Images are two-stage: a published [tsOS-base](https://github.com/trackIT-Systems/tsOS-base/releases) zip (currently 2027.0.10), then this repo's Pifile via [pimod](https://github.com/Nature40/pimod) `v0.11.0` ([docker-compose.yml](docker-compose.yml)):
 
 ```sh
 docker-compose run --rm pimod pimod.sh tsOS-vhf.Pifile

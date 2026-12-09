@@ -62,4 +62,4 @@ librtlsdr is not a submodule: it is installed from the release packages of [trac
 ## Build Artifacts
 
 - `tsOS-vhf-arm64.img` - Final arm64 image
-- `.cache/` - Cached base images (created by pimod)
+- `~/.cache/pimod/` - pimod's download cache, outside the repository and shared by all tsOS repos (see [build.md](build.md), "Download cache")

@@ -53,6 +53,10 @@ With a root password:
 TSOS_ROOT_PASSWORD=... docker-compose run --rm -e TSOS_ROOT_PASSWORD pimod pimod.sh tsOS-vhf.Pifile
 ```
 
+### Download cache
+
+[docker-compose.yml](../docker-compose.yml) mounts `~/.cache/pimod` on the host as pimod's cache, shared with tsOS-base and the other variants: the tsOS-base release from `FROM`, release files installed with `INSTALL <url>`, and apt's and pip's downloads (`CACHE`, unmounted with `UNCACHE` before the cleanup at the end of the Pifile). Install packages between `CACHE` and `UNCACHE`, and keep cleanup steps such as `apt-get clean` after `UNCACHE`. Two builds sharing the cache must not run at the same time, in this or another tsOS repository. See tsOS-base [docs/build.md](https://github.com/trackIT-Systems/tsOS-base/blob/main/docs/build.md), "Download cache". In CI, the cache starts empty on every run.
+
 ### Inspecting an Image
 
 ```sh
@@ -73,7 +77,7 @@ unmounts the card and writes the image with `pv` and `dd`.
 
 GitHub Actions builds on tag push ([.github/workflows/build.yml](../.github/workflows/build.yml)):
 - Creates a pre-release, with the tag's section of [CHANGELOG.md](../CHANGELOG.md) as release notes (generated notes if there is none)
-- Builds the image with `Nature40/pimod@v0.9.3`, with submodules
+- Builds the image with `Nature40/pimod@v0.11.0`, with submodules
 - Packages the image as `tsOS-vhf-arm64-<tag>.zip` and uploads it to the release
 - Generates delta updates with `pidiff` (partition 2, excluding [.pidiffignore](../.pidiffignore)) from the latest release and from the latest stable release, uploaded as `tsOS-vhf-arm64-update-<from>-to-<tag>.tar`
 

@@ -57,7 +57,7 @@ jobs:
           token: ${{ secrets.TSDEPLOY_REPO_READ }}
 
       - name: Run tsOS-vhf.Pifile
-        uses: Nature40/pimod@v0.9.3
+        uses: Nature40/pimod@v0.11.0
         with:
           pifile: tsOS-vhf.Pifile
 
@@ -123,7 +123,7 @@ jobs:
 
       - name: Generate update from latest release with pidiff
         if: steps.get_latest_release.outputs.latest_release != '' && steps.check_baseline.outputs.skip_latest != 'true'
-        uses: Nature40/pimod/pidiff@v0.9.3
+        uses: Nature40/pimod/pidiff@v0.11.0
         with:
           base_image: tsOS-vhf-arm64-${{ steps.get_latest_release.outputs.latest_release }}.img
           updated_image: tsOS-vhf-arm64-${{ github.ref_name }}.img
@@ -155,7 +155,7 @@ jobs:
 
       - name: Generate update from latest stable release with pidiff
         if: steps.get_latest_stable_release.outputs.latest_stable_release != '' && steps.check_baseline.outputs.skip_stable != 'true' && steps.get_latest_stable_release.outputs.latest_stable_release != steps.get_latest_release.outputs.latest_release
-        uses: Nature40/pimod/pidiff@v0.9.3
+        uses: Nature40/pimod/pidiff@v0.11.0
         with:
           base_image: tsOS-vhf-arm64-${{ steps.get_latest_stable_release.outputs.latest_stable_release }}.img
           updated_image: tsOS-vhf-arm64-${{ github.ref_name }}.img

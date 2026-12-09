@@ -1,10 +1,13 @@
 services:
   pimod:
-    image: nature40/pimod:v0.9.3
+    image: nature40/pimod:v0.11.0
     privileged: true
     tty: true
     volumes:
       - .:/tsOS-vhf
+      # pimod's download cache, shared by all tsOS repos (see docs/build.md, "Download cache")
+      - ${HOME}/.cache/pimod:/var/cache/pimod
     working_dir: /tsOS-vhf
     environment:
+      - PIMOD_CACHE=/var/cache/pimod
       - IMG
