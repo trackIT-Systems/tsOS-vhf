@@ -67,11 +67,13 @@ opens a shell in the image, changes are written to it (`INPLACE`).
 
 ### Flashing
 
+Flash with [tsflash](https://github.com/trackIT-Systems/tsflash), e.g. one card or compute module:
+
 ```sh
-sudo ./flash.sh tsOS-vhf-arm64.img /dev/<disk>
+sudo tsflash flash tsOS-vhf-arm64.img /dev/<disk>
 ```
 
-unmounts the card and writes the image with `pv` and `dd`.
+`tsflash tui` flashes every device plugged into a USB hub, booting compute modules without an SD card with `rpiboot` first.
 
 ## CI/CD
 

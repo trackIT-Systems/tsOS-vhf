@@ -25,7 +25,6 @@ tsOS-vhf/
 ├── .pidiffignore                   # Files excluded from delta updates
 ├── CHANGELOG.md                    # Release notes
 ├── docker-compose.yml              # Build environment
-├── flash.sh                        # Writes an image to an SD card
 └── tsOS-vhf.Pifile                 # Build config (arm64)
 ```
 

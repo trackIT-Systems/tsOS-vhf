@@ -39,6 +39,7 @@ This repository was previously published as **tRackIT OS** (and, for a period, a
 - `wlan1.conf` boot-partition config and the optional `wlan1` extra Wi-Fi client it configured; no longer required
 - librtlsdr submodule (`/usr/local/src/librtlsdr`) and the librtlsdr build in the image
 - `/home/pi` helper files: `rtl_reflash.sh` with its `RTL2838UHIDIR.bin` EEPROM image, and the `relocate.py` lost+found recovery script
+- `flash.sh`: flash images with [tsflash](https://github.com/trackIT-Systems/tsflash) instead
 
 ### Changed (via tsOS-base 2027.0.2–2027.0.10)
 
