@@ -13,6 +13,7 @@ This repository was previously published as **tRackIT OS** (and, for a period, a
 **Built on tsOS-base 2027.0.10. Its 2027.0.3 changes the root/pi privilege model (see [tsOS-base docs/security.md](https://github.com/trackIT-Systems/tsOS-base/blob/main/docs/security.md)). This is a reflash boundary: no delta update is published into it, and every device is reinstalled.**
 
 ### Changed
+- The 2027 codename is **Cnephaeus**, as in tsOS-base (trackIT-Systems/tsOS-base#46)
 - Build with pimod v0.11.0 (Docker image, GitHub Action, and pidiff; from v0.9.3)
 - Local builds keep apt's and pip's downloads and the librtlsdr release packages in pimod's cache (`CACHE`, and `INSTALL` from a URL on the build host instead of `curl` in the image), shared with tsOS-base and the other variants in `~/.cache/pimod` on the host, so a rebuild only downloads what changed
 - `radiotracking` runs only while `/data` is mounted: it starts when the data volume appears (`datafs`, or a USB disk that devmon bind-mounts) and stop when it goes away (`BindsTo=data.mount`, `WantedBy=data.mount`). Without a data volume it doesn't start, so nothing is written into the root overlay. See tsOS-base [docs/architecture.md](https://github.com/trackIT-Systems/tsOS-base/blob/main/docs/architecture.md#without-a-data-volume)

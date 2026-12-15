@@ -5,7 +5,7 @@ PUMP 500M
 # Set os-release info
 NAME="tsOS"
 VARIANT="VHF"
-VERSION_CODENAME="Barbastella"
+VERSION_CODENAME="Cnephaeus"
 VERSION_ID=`git describe --tags --always || true`
 VERSION_COMMIT=`git rev-parse --verify HEAD`
 
