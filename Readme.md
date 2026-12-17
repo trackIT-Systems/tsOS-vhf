@@ -6,14 +6,14 @@ tsOS-vhf is a Raspberry Pi OS image for unattended VHF wildlife-tracking station
 
 [trackIT Systems](https://trackit.systems) supplies **vhf:tracker** stations commercially, running this image in the field.
 
-The image is built on [tsOS-base](https://github.com/trackIT-Systems/tsOS-base) and ships two architectures: **arm64** (Raspberry Pi 3+ / Compute Module; primary) and **armhf** (older Pi models).
+The image is built on [tsOS-base](https://github.com/trackIT-Systems/tsOS-base) for **arm64** (Raspberry Pi 3 and newer, Compute Modules).
 
 ## What's in the image
 
 On top of tsOS-base:
 
 - **[pyradiotracking](https://github.com/trackIT-Systems/pyradiotracking)** — RTL-SDR signal detection, matching, CSV/MQTT export, dashboard
-- **[librtlsdr](https://github.com/librtlsdr/librtlsdr)** fork and **[pyrtlsdr](https://github.com/pyrtlsdr/pyrtlsdr)** — R802T gain stages and Python bindings
+- **[librtlsdr](https://github.com/trackIT-Systems/librtlsdr)** (trackIT-Systems fork of the [community fork](https://github.com/librtlsdr/librtlsdr), installed from its release packages) and **[pyrtlsdr](https://github.com/pyrtlsdr/pyrtlsdr)** — R802T gain stages and Python bindings
 - **Caddy** route `/radiotracking/` to the dashboard (`localhost:8050`)
 - **`radiotracking.service`** — starts after time sync, `Nice=-10`, writes detections to `/data`
 
@@ -21,7 +21,7 @@ Inherited from [tsOS-base](https://github.com/trackIT-Systems/tsOS-base/blob/mai
 
 ## Download and flash
 
-Images are published in [GitHub Releases](https://github.com/trackIT-Systems/tsOS-vhf/releases). Use the arm64 build for Pi 3 and newer; use armhf for older boards. Release notes live in [CHANGELOG.md](CHANGELOG.md).
+Images are published in [GitHub Releases](https://github.com/trackIT-Systems/tsOS-vhf/releases). Release notes live in [CHANGELOG.md](CHANGELOG.md).
 
 Flash with Raspberry Pi Imager or `dd`. Default hostname is `tsos-default-name` (set `systemd.hostname=` in [`cmdline.txt`](https://github.com/trackIT-Systems/tsOS-base/blob/main/boot/firmware/cmdline.txt) on the boot partition). For backend matching, use `<planner>-<project>-<number>`; each station name must be unique.
 
@@ -67,13 +67,13 @@ Platform files other than `radiotracking.ini` and `wlan1.conf` come from tsOS-ba
 
 ## Build
 
-Images are two-stage: a published [tsOS-base](https://github.com/trackIT-Systems/tsOS-base/releases) zip, then this repo's Pifile via [pimod](https://github.com/Nature40/pimod) `v0.9.1` ([docker-compose.yml](docker-compose.yml)):
+Images are two-stage: a published [tsOS-base](https://github.com/trackIT-Systems/tsOS-base/releases) zip, then this repo's Pifile via [pimod](https://github.com/Nature40/pimod) `v0.11.0` ([docker-compose.yml](docker-compose.yml)):
 
 ```sh
 docker-compose run --rm pimod pimod.sh tsOS-vhf.Pifile
-# armhf:
-docker-compose run --rm pimod pimod.sh tsOS-vhf-armhf.Pifile
 ```
+
+pimod keeps apt's and pip's downloads and the librtlsdr release packages in its download cache, `~/.cache/pimod` on the host, shared with tsOS-base and the other variants, so a rebuild only downloads what changed.
 
 ## Further reading
 

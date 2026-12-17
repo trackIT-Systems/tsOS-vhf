@@ -10,9 +10,41 @@ This repository was previously published as **tRackIT OS** (and, for a period, a
 
 ## [Unreleased]
 
-### Changed
+## [2026.12.5] - 2026-12-17
 
+Intended final release of the 2026 line, on [tsOS-base 2026.12.5](https://github.com/trackIT-Systems/tsOS-base/releases/tag/2026.12.5), the final tsOS-base 2026 release. Stations get it as an update in place from 2026.9.1; its tsupdate later updates them to 2027 automatically, once a 2027 release is marked stable. radiotracking, its configuration, the dashboard and the MQTT messages stay as in 2026.9.1; the 2027 changes (security model, radiotracking rewrite) come with 2027.
+
+### Changed
+- Based on tsOS-base 2026.12.5 (from 2026.9.1)
+- librtlsdr is installed from the release packages of the [trackIT-Systems/librtlsdr](https://github.com/trackIT-Systems/librtlsdr) fork (v0.9.1) instead of being built from the community fork submodule in the image; the fork is that same version plus a fix for hangs on USB transfer errors, a workaround for the Linux usbfs `mmap()` bug, and the missing 48.3 dB R820T gain step. cmake is no longer installed. The library moves to `/usr/lib/aarch64-linux-gnu`, the `rtl_*` tools to `/usr/bin`, the udev rules to `/usr/lib/udev/rules.d`
+- The image keeps its boot config in `/usr/lib/tsos/boot-slot/` (`tsupdate slot export`, last build step), where tsupdate builds each boot slot from
 - Install radiotracking pip dependencies `janus`, `comm`, `nest-asyncio`, and `retrying` alongside `dash` (required because packages are installed with `--no-deps`)
+- Build with [pimod v0.11.0](https://github.com/Nature40/pimod/releases/tag/v0.11.0) (Docker image, GitHub Action, and pidiff); local builds keep apt's and pip's downloads and the librtlsdr packages in pimod's cache (`CACHE`/`UNCACHE`, `INSTALL` from a URL), shared with tsOS-base and the other variants in `~/.cache/pimod`
+- Updates are built from 2026 releases only, not from the newer 2027.0.x prereleases
+- The image, the updates and the release are built in one job, and the release is created only at the end with all files, so a failed build leaves no release behind. A tag without a `CHANGELOG.md` entry fails the build instead of falling back to generated notes; the notes end with a compare link to the previous tag
+
+### Removed
+- armhf Pifile: tsOS-base and librtlsdr publish arm64 only, and 2026.9.1 was released for arm64 only
+- librtlsdr submodule (`home/pi/librtlsdr`) and its cmake build in the image
+
+### Added (via tsOS-base 2026.12.1–2026.12.5)
+- Boot slots for the in-place update to 2027: on the first boot of this release, tsupdate moves the kernel set into `slot-rootfs/` (or `slot-clonefs/`) on the boot partition and boots it via tryboot, so kernel and root filesystem switch together and a failed boot falls back to both. A change to `config.txt` by hand is replaced by the release's configuration at the next update
+- tsupdate takes the update to 2027 automatically from a stable 2027 release (never from a pre-release), as one xz-compressed delta
+- Per-install Bluetooth address, so phones see a new device instead of failing on a stale bond
+
+### Changed (via tsOS-base 2026.12.1–2026.12.5)
+- BLE: passive scanning (`bluetoothd --experimental`), the BLE gateway is `Type=notify` with a watchdog, survives `systemctl restart bluetooth` and tsconfig restarts, and stays up while the adapter is blocked
+- The data partition is created with MBR type 7, so macOS mounts it (newly flashed cards only)
+- NetworkManager ignores the ECM interface of the Quectel EC200A (connected over PPP by ModemManager)
+
+### Fixed (via tsOS-base 2026.12.1–2026.12.5)
+- Hotspot is WPA2-only again, also on stations updated in place; iPhones and some Android clients could not join the WPA/WPA2 mixed mode
+- A device rejoining the hotspot gets an address within seconds instead of minutes (`dhcp-authoritative`)
+- The station keeps its plain `<host>.local` name (Avahi announces IPv4 only)
+- No failed chrony units when the RTC is valid at boot (`systemctl is-system-running` reported `degraded`)
+- Bluetooth is unblocked before bluetoothd starts; a saved rfkill soft block kept it off for good
+- `envsense` starts only when `/boot/firmware/envsense.yml` exists, instead of restarting every 6 seconds on stations updated in place
+- Victron readings over VE.Direct drop blocks with a bad checksum (values like 1.288 V for 12.88 V)
 
 ## [2026.9.1] - 2026-09-17
 

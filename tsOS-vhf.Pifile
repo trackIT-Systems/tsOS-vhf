@@ -1,7 +1,10 @@
 # Set default ARCH
 : ${ARCH:=arm64}
 
-FROM "https://github.com/trackIT-Systems/tsOS-base/releases/download/2026.9.1/tsOS-base-${ARCH}-2026.9.1.zip"
+# The final tsOS-base 2026 release, with tsupdate's boot slots for the later update to 2027.
+FROM "https://github.com/trackIT-Systems/tsOS-base/releases/download/2026.12.5/tsOS-base-${ARCH}-2026.12.5.zip"
+# Local test builds: a tsOS-base release/2026 image built next to this Pifile.
+#FROM "tsOS-base-${ARCH}-release2026.img"
 TO "tsOS-vhf-${ARCH}.img"
 PUMP 500M
 
@@ -39,8 +42,6 @@ INSTALL boot /boot
 INSTALL etc /etc
 INSTALL home /home
 
-RUN rm /home/pi/librtlsdr/.git
-INSTALL .git/modules/home/pi/librtlsdr /home/pi/librtlsdr/.git
 RUN rm /home/pi/pyradiotracking/.git
 INSTALL .git/modules/home/pi/pyradiotracking /home/pi/pyradiotracking/.git
 RUN rm /home/pi/pyrtlsdr/.git
@@ -52,16 +53,23 @@ RUN chown -R pi:pi /home/pi/
 #################################################
 ### services configuration
 
-# Install rtlsdr build dependencies
+# Keep apt's and pip's downloads in pimod's cache across builds, as in tsOS-base. Unmounted
+# before the cleanup at the end, which would otherwise clear the cache instead of the image's copy.
+# tsOS-base ships without /var/cache, so restore apt's directory structure inside the cache.
+CACHE /var/cache/apt/archives
+CACHE /root/.cache/pip
 RUN mkdir -p /var/cache/apt/archives/partial
-RUN apt update
-RUN apt-get install -y build-essential cmake
+RUN apt-get update
 
-WORKDIR /home/pi/librtlsdr
-RUN cmake . -DINSTALL_UDEV_RULES=ON
-RUN make -j4
-RUN make install
-RUN ldconfig
+# Install librtlsdr (library, udev rules and tools) from the release packages of the
+# trackIT-Systems/librtlsdr fork: the community fork this image built before, plus fixes for
+# hangs on USB transfer errors and the usbfs mmap() bug. Downloaded on the build host and cached
+# by pimod (INSTALL from a URL); apt pulls in the libusb runtime, no build toolchain is needed.
+LIBRTLSDR_VERSION="0.9.1"
+INSTALL "https://github.com/trackIT-Systems/librtlsdr/releases/download/v${LIBRTLSDR_VERSION}/librtlsdr0_${LIBRTLSDR_VERSION}_${ARCH}.deb" /tmp/librtlsdr0.deb
+INSTALL "https://github.com/trackIT-Systems/librtlsdr/releases/download/v${LIBRTLSDR_VERSION}/rtl-sdr_${LIBRTLSDR_VERSION}_${ARCH}.deb" /tmp/rtl-sdr.deb
+RUN apt-get install -y /tmp/librtlsdr0.deb /tmp/rtl-sdr.deb
+RUN rm -f /tmp/librtlsdr0.deb /tmp/rtl-sdr.deb
 
 RUN apt-get install -y \
     python3-pkg-resources \
@@ -87,9 +95,16 @@ RUN python3 -m pip install --no-deps -e /home/pi/pyradiotracking
 RUN systemctl enable radiotracking.service
 
 #################################################
+### Keep the boot config in the rootfs, where tsupdate builds each boot slot from
+### (tsOS-base#38). Needs a tsOS-base with boot slot support (2026.12.2 or later).
+RUN tsupdate slot export
+
 ### Cleanup image
+UNCACHE /var/cache/apt/archives
+UNCACHE /root/.cache/pip
 RUN rm -rf /var/lib/apt/lists/
 RUN apt-get clean
+WORKDIR /home/pi
 RUN find . -name "*.pyc" -exec rm -f {} \;
 
 ZERO
