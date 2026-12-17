@@ -10,6 +10,15 @@ This repository was previously published as **tRackIT OS** (and, for a period, a
 
 ## [Unreleased]
 
+### Added
+
+- The image adds its release and its services to `/usr/lib/tsos/versions.json` (`tsos-write-versions`), which tsconfig's telemetry collector `services` publishes; servers write each station's configs for these versions (trackIT-Systems/tsconfig#31). Each release has the file as an asset (`tsOS-vhf-arm64-<tag>.versions.json`). Needs a tsOS-base that writes the file (the release after 2027.0.19)
+- A release build fails if a pinned service (pyradiotracking) is not a release: its tag must equal `version` in its pyproject.toml and point at the pinned commit (`.github/check-release-tags.py`)
+
+### Changed
+
+- pyradiotracking 0.5.2, the release of the pinned code (trackIT-Systems/tsconfig#31)
+
 **Built on tsOS-base 2027.0.10. Its 2027.0.3 changes the root/pi privilege model (see [tsOS-base docs/security.md](https://github.com/trackIT-Systems/tsOS-base/blob/main/docs/security.md)). This is a reflash boundary: no delta update is published into it, and every device is reinstalled.**
 
 ### Changed

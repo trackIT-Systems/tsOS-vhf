@@ -101,6 +101,11 @@ EOF
 # fail the build if tsOS-base starts listing it itself
 RUN python3 -c 'import yaml; n = [s["name"] for s in yaml.safe_load(open("/etc/tsconfig/tsconfig.yml"))["services"]]; assert len(n) == len(set(n)), n'
 
+# Add this image's release and services to tsOS-base's /usr/lib/tsos/versions.json, for tsconfig's
+# telemetry collector `services` (tsconfig#31); needs a tsOS-base that writes it. Also a release asset.
+RUN tsos-write-versions
+EXTRACT /usr/lib/tsos/versions.json tsOS-vhf-arm64.versions.json
+
 #################################################
 ### Cleanup image
 UNCACHE /var/cache/apt/archives

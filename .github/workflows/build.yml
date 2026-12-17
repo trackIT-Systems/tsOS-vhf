@@ -56,6 +56,9 @@ jobs:
           submodules: recursive
           token: ${{ secrets.TSDEPLOY_REPO_READ }}
 
+      - name: Check that every pinned service is a release
+        run: python3 .github/check-release-tags.py
+
       - name: Run tsOS-vhf.Pifile
         uses: Nature40/pimod@v0.11.0
         with:
@@ -69,13 +72,14 @@ jobs:
         run: |
           mv tsOS-vhf-arm64.img tsOS-vhf-arm64-${{github.ref_name}}.img
           zip -9 tsOS-vhf-arm64-${{github.ref_name}}.zip tsOS-vhf-arm64-${{github.ref_name}}.img
+          mv tsOS-vhf-arm64.versions.json tsOS-vhf-arm64-${{github.ref_name}}.versions.json
 
-      - name: Upload Release tsOS-vhf-arm64-${{github.ref_name}}.zip
+      - name: Upload Release tsOS-vhf-arm64-${{github.ref_name}}.zip and .versions.json
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload ${{github.ref_name}} tsOS-vhf-arm64-${{github.ref_name}}.zip
+          gh release upload ${{github.ref_name}} tsOS-vhf-arm64-${{github.ref_name}}.zip tsOS-vhf-arm64-${{github.ref_name}}.versions.json
           rm -f tsOS-vhf-arm64-${{github.ref_name}}.zip
 
       - name: Get latest release
