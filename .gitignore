@@ -1,3 +1,4 @@
 *.img
+*.versions.json
 .cache/
 .vscode/
