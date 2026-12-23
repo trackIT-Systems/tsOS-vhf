@@ -2,7 +2,7 @@
 : ${ARCH:=arm64}
 
 # The final tsOS-base 2026 release, with tsupdate's boot slots for the later update to 2027.
-FROM "https://github.com/trackIT-Systems/tsOS-base/releases/download/2026.12.5/tsOS-base-${ARCH}-2026.12.5.zip"
+FROM "https://github.com/trackIT-Systems/tsOS-base/releases/download/2026.12.6/tsOS-base-${ARCH}-2026.12.6.zip"
 # Local test builds: a tsOS-base release/2026 image built next to this Pifile.
 #FROM "tsOS-base-${ARCH}-release2026.img"
 TO "tsOS-vhf-${ARCH}.img"

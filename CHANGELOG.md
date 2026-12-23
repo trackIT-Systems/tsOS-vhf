@@ -10,6 +10,17 @@ This repository was previously published as **tRackIT OS** (and, for a period, a
 
 ## [Unreleased]
 
+## [2026.12.6] - 2026-12-23
+
+Fix release of the 2026 line, on [tsOS-base 2026.12.6](https://github.com/trackIT-Systems/tsOS-base/releases/tag/2026.12.6), from what the VHF test field in Schröck showed. Stations get it as an update in place from 2026.9.1 or 2026.12.5.
+
+### Changed
+- Based on tsOS-base 2026.12.6 (from 2026.12.5)
+
+### Fixed (via tsOS-base 2026.12.6)
+- The tsconfig status page no longer loads the station on every poll: `/api/system-status` answers in a few milliseconds instead of about 0.57 s and runs `tsupdate status` once instead of every 5 s. An open status page caused load spikes on a Pi 3B running radiotracking
+- `mqttutil.conf` no longer reads a SolarLife charge controller: VHF stations, which have none, read the controller of an audio station nearby and reported it under their own name. Newly flashed cards only; an update in place does not touch the boot partition, so on updated stations remove the `[solarlife]` section from `/boot/firmware/mqttutil.conf`
+
 ## [2026.12.5] - 2026-12-17
 
 Intended final release of the 2026 line, on [tsOS-base 2026.12.5](https://github.com/trackIT-Systems/tsOS-base/releases/tag/2026.12.5), the final tsOS-base 2026 release. Stations get it as an update in place from 2026.9.1; its tsupdate later updates them to 2027 automatically, once a 2027 release is marked stable. radiotracking, its configuration, the dashboard and the MQTT messages stay as in 2026.9.1; the 2027 changes (security model, radiotracking rewrite) come with 2027.
